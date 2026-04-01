@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parcours mobilisation</title>
+  <style>
+    :root {
+      --bg: #eef2f7;
+      --bg-2: #d9e0eb;
+      --card: rgba(255, 255, 255, 0.92);
+      --text: #10233f;
+      --muted: #5f6f86;
+      --blue: #173a70;
+      --blue-2: #1e4a8b;
+      --yellow: #ffcf33;
+      --purple: #7146ff;
+      --purple-2: #8d63ff;
+      --green: #1fc76a;
+      --red: #ff4b4b;
+      --shadow: 0 20px 60px rgba(16, 35, 63, 0.12);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(113,70,255,0.08), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(255,207,51,0.10), transparent 28%),
+        linear-gradient(180deg, var(--bg), #f7f9fc 100%);
+      color: var(--text);
+      min-height: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .bg-orb {
+      position: fixed;
+      border-radius: 999px;
+      filter: blur(60px);
+      opacity: 0.18;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatOrb 10s ease-in-out infinite;
+    }
+
+    .orb-1 {
+      width: 260px;
+      height: 260px;
+      background: var(--purple);
+      top: -40px;
+      left: -30px;
+    }
+
+    .orb-2 {
+      width: 300px;
+      height: 300px;
+      background: #4ec6ff;
+      bottom: -80px;
+      right: -60px;
+      animation-delay: -2s;
+    }
+
+    .orb-3 {
+      width: 180px;
+      height: 180px;
+      background: var(--yellow);
+      top: 35%;
+      right: 10%;
+      animation-delay: -5s;
+    }
+
+    @keyframes floatOrb {
+      0%, 100% { transform: translateY(0px) translateX(0px); }
+      50% { transform: translateY(-14px) translateX(8px); }
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: min(1160px, calc(100% - 32px));
+      margin: 24px auto;
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel, .main-card {
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.75);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+    }
+
+    .panel {
+      padding: 22px;
+      position: sticky;
+      top: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: 0.2px;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--purple), var(--purple-2));
+      color: white;
+      font-weight: 900;
+      box-shadow: 0 8px 22px rgba(113, 70, 255, 0.24);
+    }
+
+    .panel h2 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+    }
+
+    .panel p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .mini-legend {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .legend-item {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      flex: 0 0 auto;
+    }
+
+    .dot-purple { background: var(--purple); }
+    .dot-yellow { background: var(--yellow); }
+    .dot-blue { background: var(--blue); }
+
+    .levels {
+      margin-top: 22px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .level-row {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(23,58,112,0.05);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .level-row.active {
+      background: rgba(113,70,255,0.14);
+      transform: translateX(4px);
+    }
+
+    .level-number {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      background: white;
+      border: 3px solid var(--purple);
+      color: var(--text);
+    }
+
+    .level-label strong {
+      display: block;
+      color: var(--blue);
+      font-size: 0.98rem;
+    }
+
+    .level-label span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .main-card {
+      padding: 28px;
+      min-height: 720px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--blue);
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(23,58,112,0.08);
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .progress-bar {
+      width: 170px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(23,58,112,0.10);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--purple), var(--blue-2));
+      transition: width 0.35s ease;
+      width: 0%;
+    }
+
+    .view {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .scene {
+      animation: fadeUp 0.38s ease;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0px) scale(1);
+      }
+    }
+
+    .question-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(248,250,255,0.96));
+      border-radius: 28px;
+      padding: 28px;
+      border: 1px solid rgba(23,58,112,0.08);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.9);
+    }
+
+    .question-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(113,70,255,0.10);
+      color: var(--purple);
+      font-weight: 800;
+      font-size: 0.86rem;
+      margin-bottom: 18px;
+    }
+
+    .question-title {
+      margin: 0;
+      font-size: clamp(1.8rem, 2.3vw, 2.7rem);
+      line-height: 1.1;
+      color: var(--blue);
+      max-width: 820px;
+    }
+
+    .question-text {
+      color: var(--muted);
+      font-size: 1.06rem;
+      line-height: 1.65;
+      max-width: 760px;
+      margin: 16px 0 0;
+    }
+
+    .choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+      border-radius: 18px;
+      padding: 15px 22px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease, background 0.18s ease;
+      font-weight: 800;
+      letter-spacing: 0.1px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(16, 35, 63, 0.12);
+    }
+
+    .btn:active {
+      transform: translateY(0px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--purple), var(--purple-2));
+      color: white;
+    }
+
+    .btn-secondary {
+      background: rgba(23,58,112,0.08);
+      color: var(--blue);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #16c965, #37d980);
+      color: white;
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #ff5f5f, #ff3d3d);
+      color: white;
+    }
+
+    .btn-ghost {
+      background: white;
+      color: var(--blue);
+      border: 1px solid rgba(23,58,112,0.12);
+    }
+
+    .utility-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .result-header {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .level-bubble {
+      width: 96px;
+      height: 96px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: white;
+      border: 6px solid var(--purple);
+      font-weight: 900;
+      font-size: 2.25rem;
+      color: var(--text);
+      box-shadow: 0 16px 38px rgba(113,70,255,0.18);
+      animation: pulseLevel 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseLevel {
+      0%, 100% { transform: scale(1); box-shadow: 0 16px 38px rgba(113,70,255,0.18); }
+      50% { transform: scale(1.03); box-shadow: 0 20px 44px rgba(113,70,255,0.28); }
+    }
+
+    .result-header-text h3 {
+      margin: 0 0 6px;
+      font-size: clamp(1.7rem, 2vw, 2.35rem);
+      color: var(--blue);
+    }
+
+    .result-header-text p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+      max-width: 720px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      background: rgba(255,207,51,0.18);
+      color: #8a6400;
+      padding: 9px 12px;
+      font-weight: 800;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .grid-2 {
+      grid-template-columns: 1.2fr 0.8fr;
+    }
+
+    .card-box {
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(23,58,112,0.08);
+      border-radius: 22px;
+      padding: 20px;
+    }
+
+    .card-box h4 {
+      margin: 0 0 10px;
+      font-size: 1.08rem;
+      color: var(--blue);
+    }
+
+    .card-box p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .actions-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .action-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(244,247,253,0.98));
+      border-radius: 20px;
+      border: 1px solid rgba(23,58,112,0.08);
+      padding: 16px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .action-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(113,70,255,0.04), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.55s ease;
+    }
+
+    .action-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 30px rgba(16,35,63,0.08);
+    }
+
+    .action-card:hover::after {
+      transform: translateX(100%);
+    }
+
+    .action-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: start;
+      margin-bottom: 10px;
+    }
+
+    .action-title {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--blue);
+    }
+
+    .action-tag {
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: white;
+      background: linear-gradient(135deg, var(--blue), var(--blue-2));
+      white-space: nowrap;
+    }
+
+    .action-desc {
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    .score-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .score {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border-radius: 999px;
+      padding: 6px 10px;
+      background: rgba(23,58,112,0.06);
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    .score .bubble {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
+    .bubble-rec { background: #5b7cff; }
+    .bubble-vis { background: #ff8f2d; }
+    .bubble-coh { background: #12b96d; }
+
+    .section-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 26px 0 12px;
+      font-weight: 900;
+      color: var(--blue);
+      letter-spacing: 0.2px;
+    }
+
+    .chip-title {
+      background: linear-gradient(135deg, var(--yellow), #ffdb63);
+      color: #28344d;
+      padding: 7px 12px;
+      border-radius: 12px;
+      font-weight: 900;
+      box-shadow: 0 8px 18px rgba(255,207,51,0.16);
+    }
+
+    .small-note {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 14px;
+      line-height: 1.55;
+    }
+
+    .footer-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 980px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .panel {
+        position: static;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .main-card {
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .main-card, .panel {
+        padding: 18px;
+        border-radius: 20px;
+      }
+
+      .question-card {
+        padding: 20px;
+        border-radius: 22px;
+      }
+
+      .question-title {
+        font-size: 1.55rem;
+      }
+
+      .level-bubble {
+        width: 82px;
+        height: 82px;
+        font-size: 1.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <div class="app-shell">
+    <aside class="panel">
+      <div class="brand">
+        <div class="brand-badge">M</div>
+        <div>Parcours mobilisation</div>
+      </div>
+
+      <h2>Diagnostic rapide du groupe local</h2>
+      <p>
+        Réponds aux questions une par une. Le site calcule un niveau de maturité
+        et propose les actions les plus pertinentes à ce stade.
+      </p>
+
+      <div class="mini-legend">
+        <div class="legend-item"><span class="dot dot-purple"></span> Parcours guidé, une question à la fois</div>
+        <div class="legend-item"><span class="dot dot-yellow"></span> Actions recommandées à la fin</div>
+        <div class="legend-item"><span class="dot dot-blue"></span> Possibilité de revenir en arrière</div>
+      </div>
+
+      <div class="levels" id="levelsPanel"></div>
+    </aside>
+
+    <main class="main-card">
+      <div class="topbar">
+        <div class="topbar-left">
+          <div class="eyebrow" id="eyebrow">Parcours en cours</div>
+          <div class="progress-wrap">
+            <span id="progressText">0 / 5</span>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="view" id="view"></div>
+    </main>
+  </div>
+
+  <script>
+    const LEVELS = [
+      { level: 0, name: "À lancer", desc: "pas encore de pilote local stabilisé" },
+      { level: 1, name: "Émergent", desc: "un RGL ou un équipier est identifié" },
+      { level: 2, name: "Paritaire", desc: "un binôme représentatif existe" },
+      { level: 3, name: "Structuré", desc: "une petite équipe locale est en place" },
+      { level: 4, name: "Déployé", desc: "le groupe commence à changer d’échelle" },
+      { level: 5, name: "Ancré", desc: "le groupe est localement consolidé" }
+    ];
+
+    const ACTIONS = {
+      "tractage-ecoute": {
+        title: "Tractage écoute",
+        category: "Interpeller",
+        desc: "Un tractage orienté vers l’écoute plutôt que la persuasion. Idéal pour créer un lien, recueillir des témoignages et terminer par un call to action clair.",
+        scores: { recrutement: 4, visibilite: 1, cohesion: 3 }
+      },
+      "porte-a-porte": {
+        title: "Porte à porte",
+        category: "Interpeller",
+        desc: "L’action la plus efficace en recrutement pur. Très utile si le script est travaillé et si la zone est bien choisie. Laisser un support après l’échange aide à prolonger l’impact.",
+        scores: { recrutement: 5, visibilite: 1, cohesion: 3 }
+      },
+      "phoning-adherents": {
+        title: "Phoning d’adhérents",
+        category: "Interpeller",
+        desc: "Très rentable au regard de l’énergie investie. Fonctionne bien sur la pause déjeuner ou après 17h30 avec un call to action clair.",
+        scores: { recrutement: 5, visibilite: 0, cohesion: 1 }
+      },
+      "stand-ecoute": {
+        title: "Stand d’écoute",
+        category: "Interpeller",
+        desc: "Table ou point fixe visible pour faire remonter des doléances et créer une base physique pour l’équipe. Peut être combiné avec du tractage.",
+        scores: { recrutement: 3, visibilite: 3, cohesion: 3 }
+      },
+      "mailing-volontaires": {
+        title: "Mailing d’appel à volontaires",
+        category: "Interpeller",
+        desc: "Simple à lancer, peu coûteux en énergie, utile pour identifier des personnes disponibles ou curieuses de s’impliquer.",
+        scores: { recrutement: 2, visibilite: 0, cohesion: 0 }
+      },
+      "appel-ami": {
+        title: "Appel à un ami",
+        category: "Interpeller",
+        desc: "Action directe, personnelle, souvent efficace pour faire venir un premier cercle à un apéro ou à une réunion locale.",
+        scores: { recrutement: 5, visibilite: 2, cohesion: 1 }
+      },
+      "tractage-classique": {
+        title: "Tractage",
+        category: "Interpeller",
+        desc: "Moins efficace pour recruter que sa réputation ne le laisse penser, mais très utile pour la visibilité et la cohésion de l’équipe.",
+        scores: { recrutement: 2, visibilite: 3, cohesion: 4 }
+      },
+      "phoning-sympathisants": {
+        title: "Phoning de sympathisants",
+        category: "Interpeller",
+        desc: "Permet de remobiliser des personnes déjà proches. Bon levier de recrutement complémentaire.",
+        scores: { recrutement: 4, visibilite: 0, cohesion: 1 }
+      },
+
+      "apero-politique": {
+        title: "Apéro politique",
+        category: "Recruter",
+        desc: "Format souple et engageant pour accueillir, politiser et transformer des contacts en participation réelle.",
+        scores: { recrutement: 5, visibilite: 2, cohesion: 4 }
+      },
+      "fresque-politique": {
+        title: "Fresque de la politique",
+        category: "Recruter",
+        desc: "Format plus dense, très utile pour construire du sens commun et faire monter des personnes en compréhension.",
+        scores: { recrutement: 4, visibilite: 3, cohesion: 4 }
+      },
+      "apero-debat": {
+        title: "Apéro débat",
+        category: "Recruter",
+        desc: "Bon format pour faire venir du monde autour d’un sujet accessible et donner envie de revenir.",
+        scores: { recrutement: 3, visibilite: 3, cohesion: 3 }
+      },
+      "apero-conference": {
+        title: "Apéro conférence",
+        category: "Recruter",
+        desc: "Format plus cadré, intéressant pour crédibiliser localement le groupe tout en produisant une sociabilité politique.",
+        scores: { recrutement: 3, visibilite: 3, cohesion: 3 }
+      },
+      "visio-accueil": {
+        title: "Visio d’accueil",
+        category: "Recruter",
+        desc: "Format léger pour présenter le groupe, embarquer vite et réduire les freins logistiques.",
+        scores: { recrutement: 2, visibilite: 0, cohesion: 1 }
+      },
+      "apero-plus-1": {
+        title: "Apéro +1",
+        category: "Recruter",
+        desc: "Chaque personne vient avec une autre. Très utile pour élargir progressivement le cercle local sans lourde organisation.",
+        scores: { recrutement: 5, visibilite: 2, cohesion: 3 }
+      },
+      "cine-debat": {
+        title: "Ciné-débat",
+        category: "Recruter",
+        desc: "Bon format de mobilisation thématique, souvent rassurant pour des personnes peu familières du militantisme.",
+        scores: { recrutement: 3, visibilite: 2, cohesion: 3 }
+      },
+      "groupe-wa": {
+        title: "Animer son groupe WhatsApp",
+        category: "Recruter",
+        desc: "Petit levier continu pour faire vivre le groupe, donner des rendez-vous et transformer de l’intérêt en présence.",
+        scores: { recrutement: 3, visibilite: 1, cohesion: 4 }
+      },
+
+      "formation": {
+        title: "Formation",
+        category: "Former",
+        desc: "Pour faire monter en compétence des personnes déjà impliquées et consolider l’autonomie du groupe local.",
+        scores: { recrutement: "?", visibilite: "?", cohesion: "?" }
+      }
+    };
+
+    const RESULTS = {
+      interim_contact: {
+        level: 0,
+        name: "À lancer",
+        title: "Le groupe local n’a pas encore de pilote local stabilisé",
+        objective: "Sécuriser l’intérim et trouver rapidement un point d’appui local.",
+        description: "D’après tes réponses, il n’y a pas encore de RGL ou d’équipier identifié et l’intérim régional ne semble pas assuré. Il faut d’abord sécuriser la continuité du groupe puis chercher un premier noyau.",
+        keyActions: ["mailing-volontaires", "phoning-adherents", "phoning-sympathisants", "appel-ami", "apero-plus-1"],
+        extraActions: ["tractage-ecoute", "tractage-classique"],
+        alert: "En parallèle, il est pertinent de contacter l’équipe des coordinateurs / le pôle mobilisation."
+      },
+      interim_possible: {
+        level: 0,
+        name: "À lancer",
+        title: "Le groupe peut être tenu par intérim pendant la phase de relance",
+        objective: "Recruter des équipiers ou un RGL.",
+        description: "Le rôle peut être assumé par intérim, mais la priorité reste de faire émerger une ou plusieurs personnes capables de prendre le relais localement.",
+        keyActions: ["mailing-volontaires", "phoning-adherents", "phoning-sympathisants", "appel-ami", "apero-plus-1"],
+        extraActions: ["tractage-ecoute", "porte-a-porte"],
+        alert: "L’intérim est utile, mais ne remplace pas la structuration locale."
+      },
+      level1_build_pair: {
+        level: 1,
+        name: "Émergent",
+        title: "Un pilote local existe, mais le binôme n’est pas encore constitué",
+        objective: "Recruter une équipière ou un binôme plus équilibré.",
+        description: "Le groupe a un point d’appui réel, mais il reste fragile. La priorité est de sortir d’une animation trop solitaire et de consolider la représentativité du pilotage local.",
+        keyActions: ["mailing-volontaires", "phoning-adherents", "phoning-sympathisants", "appel-ami", "apero-plus-1"],
+        extraActions: ["visio-accueil", "apero-politique", "groupe-wa"],
+        alert: "Un binôme solide change beaucoup la stabilité du groupe."
+      },
+      level2_build_team: {
+        level: 2,
+        name: "Paritaire",
+        title: "Le binôme existe, mais l’équipe locale est encore trop courte",
+        objective: "Passer à une équipe de 3 personnes ou plus.",
+        description: "Le groupe a déjà franchi un cap important avec un binôme. Il faut maintenant éviter que toute l’animation repose encore sur trop peu de personnes.",
+        keyActions: ["phoning-adherents", "appel-ami", "mailing-volontaires", "apero-plus-1"],
+        extraActions: ["visio-accueil", "apero-politique", "groupe-wa"],
+        alert: "L’enjeu est maintenant la délégation et l’élargissement du premier cercle."
+      },
+      level3_grow_members: {
+        level: 3,
+        name: "Structuré",
+        title: "Une petite équipe existe, mais le groupe doit encore changer d’échelle",
+        objective: "Développer le groupe local et augmenter sa base active.",
+        description: "Le groupe est désormais structuré. Il peut commencer à articuler actions d’interpellation, temps d’accueil et formats plus visibles pour élargir sa surface locale.",
+        keyActions: ["porte-a-porte", "tractage-ecoute", "stand-ecoute", "phoning-sympathisants", "apero-politique", "apero-debat"],
+        extraActions: ["tractage-classique", "cine-debat", "fresque-politique", "groupe-wa"],
+        alert: "C’est le moment où la régularité des actions compte plus que la perfection."
+      },
+      level4_build_section: {
+        level: 4,
+        name: "Déployé",
+        title: "Le groupe commence à changer d’échelle, mais doit encore s’ancrer",
+        objective: "Consolider une section locale et structurer la montée en puissance.",
+        description: "Le groupe dispose déjà d’une équipe et d’une base plus large. Il faut maintenant transformer ce volume en ancrage stable, en transmission et en organisation durable.",
+        keyActions: ["apero-politique", "fresque-politique", "apero-conference", "formation", "groupe-wa"],
+        extraActions: ["cine-debat", "visio-accueil", "apero-debat"],
+        alert: "Le niveau suivant repose sur l’ancrage, la transmission et la formation."
+      },
+      level5_anchor: {
+        level: 5,
+        name: "Ancré",
+        title: "Le groupe local est ancré et peut passer en logique de consolidation",
+        objective: "Former, transmettre et faire essaimer.",
+        description: "Le groupe dispose d’un pilotage, d’une équipe, d’une base significative et d’un ancrage local. La priorité devient la consolidation, la montée en compétence et la capacité à faire grandir d’autres personnes.",
+        keyActions: ["formation", "fresque-politique", "apero-conference", "groupe-wa", "apero-politique"],
+        extraActions: ["cine-debat", "visio-accueil"],
+        alert: "Le bon réflexe ici est de former, documenter et déléguer davantage."
+      }
+    };
+
+    const QUESTIONS = {
+      q_rgl: {
+        id: "q_rgl",
+        step: 1,
+        title: "Y a-t-il déjà un RGL ou un équipier ?",
+        text: "On cherche ici à savoir s’il existe déjà un point d’appui humain clair pour porter la dynamique locale.",
+        choices: [
+          { label: "Oui", style: "success", next: "q_binome" },
+          { label: "Non", style: "danger", next: "q_interim" }
+        ]
+      },
+      q_interim: {
+        id: "q_interim",
+        step: 2,
+        title: "L’équipe régionale peut-elle assumer le rôle par intérim ?",
+        text: "Par exemple un autre RGL, un DR ou un équipier expérimenté, le temps de relancer localement la dynamique.",
+        choices: [
+          { label: "Oui", style: "success", result: "interim_possible" },
+          { label: "Non", style: "danger", result: "interim_contact" }
+        ]
+      },
+      q_binome: {
+        id: "q_binome",
+        step: 2,
+        title: "Le groupe local dispose-t-il déjà d’un binôme paritaire ?",
+        text: "Cette étape permet de vérifier si le pilotage local est déjà un peu consolidé et représentatif.",
+        choices: [
+          { label: "Oui", style: "success", next: "q_team3" },
+          { label: "Non", style: "danger", result: "level1_build_pair" }
+        ]
+      },
+      q_team3: {
+        id: "q_team3",
+        step: 3,
+        title: "Le groupe local dispose-t-il déjà d’une équipe de 3 personnes ?",
+        text: "L’idée est de savoir si l’animation locale peut déjà être partagée et déléguée à un petit collectif.",
+        choices: [
+          { label: "Oui", style: "success", next: "q_members" },
+          { label: "Non", style: "danger", result: "level2_build_team" }
+        ]
+      },
+      q_members: {
+        id: "q_members",
+        step: 4,
+        title: "Le groupe local dispose-t-il déjà d’une base d’au moins 60 adhérents ?",
+        text: "Ce seuil sert ici d’indicateur simple pour savoir si le groupe commence à changer de dimension.",
+        choices: [
+          { label: "Oui", style: "success", next: "q_section" },
+          { label: "Non", style: "danger", result: "level3_grow_members" }
+        ]
+      },
+      q_section: {
+        id: "q_section",
+        step: 5,
+        title: "Le groupe local dispose-t-il déjà d’une section locale ou d’un ancrage équivalent ?",
+        text: "Ici, on teste le niveau d’institutionnalisation locale : capacité à durer, à transmettre et à s’organiser dans le temps.",
+        choices: [
+          { label: "Oui", style: "success", result: "level5_anchor" },
+          { label: "Non", style: "danger", result: "level4_build_section" }
+        ]
+      }
+    };
+
+    const state = {
+      currentQuestionId: "q_rgl",
+      history: [],
+      answersCount: 0,
+      currentResultId: null
+    };
+
+    const view = document.getElementById("view");
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+    const eyebrow = document.getElementById("eyebrow");
+    const levelsPanel = document.getElementById("levelsPanel");
+
+    function renderLevels(activeLevel = null) {
+      levelsPanel.innerHTML = LEVELS.map(item => `
+        <div class="level-row ${activeLevel === item.level ? "active" : ""}">
+          <div class="level-number">${item.level}</div>
+          <div class="level-label">
+            <strong>${item.name}</strong>
+            <span>${item.desc}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function scoreBadge(label, value, cls) {
+      return `
+        <div class="score">
+          <span class="bubble ${cls}">${value}</span>
+          <span>${label}</span>
+        </div>
+      `;
+    }
+
+    function renderActionCard(actionId) {
+      const action = ACTIONS[actionId];
+      return `
+        <article class="action-card">
+          <div class="action-top">
+            <h5 class="action-title">${action.title}</h5>
+            <span class="action-tag">${action.category}</span>
+          </div>
+          <p class="action-desc">${action.desc}</p>
+          <div class="score-row">
+            ${scoreBadge("Recrutement", action.scores.recrutement, "bubble-rec")}
+            ${scoreBadge("Visibilité", action.scores.visibilite, "bubble-vis")}
+            ${scoreBadge("Cohésion", action.scores.cohesion, "bubble-coh")}
+          </div>
+        </article>
+      `;
+    }
+
+    function setProgress(stepValue) {
+      const total = 5;
+      const pct = Math.max(0, Math.min(100, (stepValue / total) * 100));
+      progressFill.style.width = pct + "%";
+      progressText.textContent = `${stepValue} / ${total}`;
+    }
+
+    function renderQuestion(questionId) {
+      const q = QUESTIONS[questionId];
+      state.currentQuestionId = questionId;
+      state.currentResultId = null;
+
+      eyebrow.textContent = "Parcours en cours";
+      renderLevels(null);
+      setProgress(q.step - 1);
+
+      view.innerHTML = `
+        <div class="scene question-card">
+          <div class="question-meta">Question ${q.step}</div>
+          <h1 class="question-title">${q.title}</h1>
+          <p class="question-text">${q.text}</p>
+          <div class="choices">
+            ${q.choices.map(choice => `
+              <button class="btn ${choice.style === "success" ? "btn-success" : "btn-danger"}"
+                data-next="${choice.next || ""}"
+                data-result="${choice.result || ""}">
+                ${choice.label}
+              </button>
+            `).join("")}
+          </div>
+
+          <div class="utility-row">
+            <button class="btn btn-secondary ${state.history.length ? "" : "hidden"}" id="backBtn">← Retour</button>
+            <button class="btn btn-ghost" id="restartBtn">Recommencer</button>
+          </div>
+
+          <p class="small-note">
+            Le parcours reste volontairement simple. Tu peux facilement modifier les seuils, les formulations
+            ou les actions recommandées directement dans le code.
+          </p>
+        </div>
+      `;
+
+      view.querySelectorAll("[data-next], [data-result]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.history.push({ type: "question", id: questionId });
+          const next = btn.dataset.next;
+          const result = btn.dataset.result;
+          if (next) {
+            renderQuestion(next);
+          } else if (result) {
+            renderResult(result);
+          }
+        });
+      });
+
+      const backBtn = document.getElementById("backBtn");
+      const restartBtn = document.getElementById("restartBtn");
+
+      if (backBtn) {
+        backBtn.addEventListener("click", goBack);
+      }
+      restartBtn.addEventListener("click", restartFlow);
+    }
+
+    function renderResult(resultId) {
+      const r = RESULTS[resultId];
+      state.currentResultId = resultId;
+
+      eyebrow.textContent = "Résultat";
+      renderLevels(r.level);
+      setProgress(5);
+
+      const keyActions = r.keyActions.map(renderActionCard).join("");
+      const extraActions = r.extraActions.map(renderActionCard).join("");
+
+      view.innerHTML = `
+        <div class="scene">
+          <div class="result-header">
+            <div class="level-bubble">${r.level}</div>
+            <div class="result-header-text">
+              <h3>Niveau ${r.level} — ${r.name}</h3>
+              <p>${r.description}</p>
+              <div class="pill">Objectif : ${r.objective}</div>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <section class="card-box">
+              <h4>Lecture du diagnostic</h4>
+              <p>${r.title}</p>
+              <p style="margin-top:10px;">${r.alert}</p>
+            </section>
+
+            <section class="card-box">
+              <h4>Ce que je te conseille de faire maintenant</h4>
+              <p>
+                Commence par 2 ou 3 actions maximum, fais-les régulièrement, puis stabilise un rythme.
+                Le bon critère n’est pas l’action la plus impressionnante, mais celle que le groupe peut vraiment tenir.
+              </p>
+            </section>
+          </div>
+
+          <div class="section-title">
+            <span class="chip-title">Priorité</span>
+            <span>Actions recommandées</span>
+          </div>
+
+          <div class="actions-list">
+            ${keyActions}
+          </div>
+
+          <div class="section-title">
+            <span class="chip-title">Complément</span>
+            <span>Autres actions utiles à ce stade</span>
+          </div>
+
+          <div class="actions-list">
+            ${extraActions}
+          </div>
+
+          <div class="footer-actions">
+            <button class="btn btn-secondary" id="backFromResult">← Retour</button>
+            <button class="btn btn-primary" id="restartFromResult">Recommencer le diagnostic</button>
+            <button class="btn btn-ghost" id="copySummary">Copier le résumé</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("backFromResult").addEventListener("click", goBack);
+      document.getElementById("restartFromResult").addEventListener("click", restartFlow);
+      document.getElementById("copySummary").addEventListener("click", () => {
+        const text = `Diagnostic mobilisation
+Niveau ${r.level} — ${r.name}
+Titre : ${r.title}
+Objectif : ${r.objective}
+Alerte : ${r.alert}
+Actions prioritaires : ${r.keyActions.map(id => ACTIONS[id].title).join(", ")}
+Actions complémentaires : ${r.extraActions.map(id => ACTIONS[id].title).join(", ")}`;
+        navigator.clipboard.writeText(text).then(() => {
+          const btn = document.getElementById("copySummary");
+          const old = btn.textContent;
+          btn.textContent = "Résumé copié";
+          setTimeout(() => btn.textContent = old, 1400);
+        });
+      });
+    }
+
+    function goBack() {
+      const last = state.history.pop();
+      if (!last) return;
+      if (last.type === "question") {
+        renderQuestion(last.id);
+      }
+    }
+
+    function restartFlow() {
+      state.history = [];
+      state.currentResultId = null;
+      renderQuestion("q_rgl");
+    }
+
+    renderLevels(null);
+    renderQuestion("q_rgl");
+  </script>
+</body>
+</html>
